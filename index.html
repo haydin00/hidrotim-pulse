@@ -22,5 +22,26 @@ button{all:unset;box-sizing:border-box;cursor:pointer}
 @keyframes d{from{transform:translateY(-20px);opacity:0}to{transform:none;opacity:1}}
 .sheet{position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:40;display:flex;align-items:flex-end}
 .sheet>div{background:#fff;border-radius:28px 28px 0 0;width:100%;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+
+#splash{position:fixed;top:0;bottom:0;left:0;right:0;width:100%;max-width:430px;margin:0 auto;z-index:100;background:#0b0c0e;color:#fff;overflow:hidden;transition:opacity .7s ease,transform .7s ease;cursor:pointer}
+@media(min-width:500px){#splash{top:2dvh;bottom:auto;height:min(900px,96dvh);border-radius:38px}}
+#splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
+#splash .ph{position:absolute;inset:0;background:url(img/machine-splash.jpg) center 40%/cover;animation:kb 9s ease-out forwards;transform-origin:60% 45%}
+@keyframes kb{from{transform:scale(1.0)}to{transform:scale(1.12)}}
+#splash .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,14,.55) 0%,rgba(11,12,14,0) 30%,rgba(11,12,14,0) 48%,rgba(11,12,14,.92) 82%,#0b0c0e 100%)}
+#splash .tx{position:absolute;left:0;right:0;bottom:0;padding:0 28px calc(34px + env(safe-area-inset-bottom))}
+#splash .tx>*{opacity:0;transform:translateY(14px);animation:up .8s ease forwards}
+#splash .tx>*:nth-child(2){animation-delay:.25s}#splash .tx>*:nth-child(3){animation-delay:.5s}#splash .tx>*:nth-child(4){animation-delay:.8s}
+@keyframes up{to{opacity:1;transform:none}}
+#splash .br{font-size:13px;font-weight:700;letter-spacing:.32em;color:#9bd23c}
+#splash h1{margin:8px 0 0;font-size:46px;line-height:1.02;font-weight:800;letter-spacing:-.035em}
+#splash p{margin:12px 0 0;font-size:16px;line-height:1.45;color:#c9cacf;max-width:300px}
+#splash .go{margin-top:26px;display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:27px;background:rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22);font-size:16px;font-weight:700}
+#splash .top{position:absolute;top:calc(22px + env(safe-area-inset-top));left:28px;right:28px;display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:#fff;opacity:.85;letter-spacing:.08em}
+.mph{margin:14px 16px 0;border-radius:24px;overflow:hidden;position:relative;height:178px;background:#111 url(img/machine-banner.jpg) center 55%/cover;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.mph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 35%,rgba(0,0,0,.78))}
+.mph .l{position:absolute;left:16px;right:16px;bottom:13px;z-index:2;color:#fff;display:flex;justify-content:space-between;align-items:flex-end}
+.mph .m{font-size:21px;font-weight:800;letter-spacing:-.02em}.mph .s{font-size:12px;opacity:.8;margin-top:1px;letter-spacing:.04em}
+.mph .c{position:absolute;top:12px;left:14px;z-index:2;display:flex;align-items:center;gap:7px;background:rgba(0,0,0,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:12px;font-weight:700;padding:6px 11px;border-radius:14px}
 </style></head><body><div id="app"></div>
 <script src="app.js"></script></body></html>
