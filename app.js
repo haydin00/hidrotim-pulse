@@ -243,7 +243,7 @@ boot();
  const app=document.getElementById('app');if(!app||window.__sp)return;window.__sp=1;
  const s=document.createElement('div');s.id='splash';
  let lg='tr';try{lg=(JSON.parse(localStorage.getItem(KEY)||'{}').lang)||'tr'}catch(e){}const tr=lg!=='en';
- s.innerHTML=`<div class="ph"></div><div class="sh"></div><div class="top"><span>HİDROTİM DEFENCE</span><span>CE</span></div><div class="tx"><div class="br">PULSE</div><h1>HD3040<br>${tr?'canlı izleme':'live monitoring'}</h1><p>${tr?'Makinenizin üretimi, gücü ve duruşları cebinizde.':'Your machine’s output, power and stops in your pocket.'}</p><div class="go">${tr?'Başla':'Start'} ›</div></div>`;
+ s.innerHTML=`<div class="ph"></div><div class="gl"></div><div class="sh"></div><div class="top"><span>HİDROTİM DEFENCE</span><span>CE</span></div><div class="tx"><div class="br">PULSE</div><h1>HD3040<br>${tr?'canlı izleme':'live monitoring'}</h1><p>${tr?'Makinenizin üretimi, gücü ve duruşları cebinizde.':'Your machine’s output, power and stops in your pocket.'}</p><div class="go">${tr?'Başla':'Start'} ›</div></div>`;
  document.body.appendChild(s);
  const close=()=>{s.classList.add('out');setTimeout(()=>s.remove(),800)};
  s.onclick=close;setTimeout(close,6000);
