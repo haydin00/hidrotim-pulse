@@ -178,7 +178,8 @@ function render(){
  const fn={sec,f_main:fmain,f_sic:fsic,f_parti:fparti,f_rapor:frapor,f_bugun:fbugun,f_olaylar:folaylar,f_sistem:fsistem,f_bakim:fbakim,f_durus:()=>fdurus(false),f_diger:()=>fdurus(true),f_kayit:fkayit,f_alarm:falarm,tezgah,guc,parti,bugun,sistem,durus:()=>durus(false),diger:()=>durus(true),kayit,kayitlar,olaylar}[S.screen];
  let body=fn();
  let banner=S.disc?`<div style="background:#ffe5e3;color:${REDT};font-size:13px;font-weight:600;padding:8px 16px;text-align:center">${T('Veri eski · PLC ile bağlantı yok','Stale data · no PLC link')}</div>`:'';
- app.innerHTML=`${banner}<div class="scr" style="position:relative">${body}</div>${MAIN.includes(S.screen)||MAINF.includes(S.screen)?tabbar():''}${S.toast?`<div class="toast" style="${S.toastSeen?'animation:none':''}"><div style="font-size:12px;opacity:.75;font-weight:600">PULSE · ${S.toast[0]}</div><div style="font-size:16px;font-weight:700;margin-top:2px">${S.toast[1]}</div><div style="font-size:13px;opacity:.9;margin-top:2px">${S.toast[2]}</div></div>`:''}${S.sheet?(S.m==='srf'?fsheet():sheet()):''}`;
+ const enp=h=>S.lang==='en'?h.replace(/%(\d+(?:[.,]\d+)?)/g,'$1%'):h;
+ app.innerHTML=enp(`${banner}<div class="scr" style="position:relative">${body}</div>${MAIN.includes(S.screen)||MAINF.includes(S.screen)?tabbar():''}${S.toast?`<div class="toast" style="${S.toastSeen?'animation:none':''}"><div style="font-size:12px;opacity:.75;font-weight:600">PULSE · ${S.toast[0]}</div><div style="font-size:16px;font-weight:700;margin-top:2px">${S.toast[1]}</div><div style="font-size:13px;opacity:.9;margin-top:2px">${S.toast[2]}</div></div>`:''}${S.sheet?(S.m==='srf'?fsheet():sheet()):''}`);
  const n=app.querySelector('.scr');if(n&&S.keepScroll!==false)n.scrollTop=keep;
  const ta=$('#otherTxt');if(ta){ta.oninput=()=>{S.otherText=ta.value;$('#cnt').textContent=ta.value.length+' / 120'}}
  document.documentElement.lang=S.lang;
