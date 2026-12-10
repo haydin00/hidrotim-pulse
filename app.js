@@ -42,10 +42,10 @@ function init(){
  S.open=null;S.disc=false;
 }
 function ev(tr,en,sub,c){S.events.unshift([nowT(),[tr,en],sub||'',c]);save()}
-const ico={clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',card:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/>',bars:'<path d="M5 20V10M12 20V4M19 20v-7"/>',wifi:'<path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/>',back:'<path d="M15 5l-7 7 7 7"/>',cpu:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>'};
+const ico={clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',card:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/>',bars:'<path d="M5 20V10M12 20V4M19 20v-7"/>',wifi:'<path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/>',flame:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',therm:'<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/>',back:'<path d="M15 5l-7 7 7 7"/>',cpu:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>'};
 const I=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ico[n]}</svg>`;
 const pill=(t,bg,fg)=>`<span style="display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:${bg};color:${fg};white-space:nowrap">${t}</span>`;
-const top=(a,b)=>`<div style="display:flex;justify-content:space-between;align-items:baseline;padding:22px 20px 0"><div style="font-size:28px;font-weight:700;letter-spacing:-.02em">${a}</div><div style="font-size:12px;color:${SUB}">${b}</div></div>`;
+const top=(a,b)=>`<div style="display:flex;justify-content:space-between;align-items:baseline;padding:22px 20px 0"><div style="font-size:28px;font-weight:700;letter-spacing:-.02em">${a}</div><div style="display:flex;align-items:center;gap:8px"><button data-go="sec" class="press" style="font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;background:#e8e8ed;white-space:nowrap">⇄ ${S.m==='srf'?T('Fırın','Furnace'):'HD3040'}</button><div style="font-size:12px;color:${SUB}">${b}</div></div></div>`;
 const hero=(l,r,inner,col=INK)=>`<div style="margin:14px 16px 0;background:${col};border-radius:24px"><div style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px;color:#fff;font-size:14px;font-weight:600"><span>${l}</span><span style="font-weight:500;font-size:13px;opacity:.9">${r}</span></div><div style="background:#fff;border-radius:24px">${inner}</div></div>`;
 const card=(x,st='')=>`<div style="margin:12px 16px 0;background:#fff;border-radius:24px;${st}">${x}</div>`;
 const dot=c=>`<span style="width:10px;height:10px;border-radius:50%;background:${c};display:inline-block;margin-right:8px"></span>`;
@@ -167,25 +167,26 @@ function olaylar(){
  const c={g:GRN,a:AMB,b:BLU,r:RED};
  return back('bugun')+`<div style="padding:60px 20px 0"><div style="font-size:28px;font-weight:700;letter-spacing:-.02em">${T('Olay günlüğü','Event log')}</div><div style="font-size:14px;color:${SUB};margin-top:4px">${T('Bugün · TZ-01','Today · TZ-01')}</div></div>`+card(`<div style="padding:4px 18px">${S.events.slice(0,30).map((e,i)=>{const sub=Array.isArray(e[2])?e[2][S.lang==='en'?1:0]:e[2];return `<div style="display:flex;gap:14px;padding:12px 0;${i?'border-top:1px solid #f0f0f2;':''}"><div style="width:44px;font-size:13px;font-weight:700;color:${SUB}">${e[0]}</div><div style="width:12px;height:12px;border-radius:50%;background:${c[e[3]]};margin-top:3px;flex:none"></div><div><div style="font-size:15px;font-weight:700">${e[1][S.lang==='en'?1:0]}</div>${sub?`<div style="font-size:12px;color:${SUB};margin-top:2px">${sub}</div>`:''}</div></div>`}).join('')}</div>`);
 }
-const MAIN=['tezgah','guc','parti','bugun','sistem'];
-function tabbar(){const L5=[['tezgah','clock',T('Tezgah','Machine')],['guc','bolt',T('Güç','Power')],['parti','card',T('Parti','Batch')],['bugun','bars',T('Bugün','Today')],['sistem','wifi',T('Sistem','System')]];return `<div class="tab">${L5.map(x=>`<button data-go="${x[0]}" class="${S.screen===x[0]?'on':''}">${I(x[1])}<span>${x[2]}</span></button>`).join('')}</div>`}
+const MAIN=['tezgah','guc','parti','bugun','sistem'];const MAINF=['f_main','f_sic','f_parti','f_bugun','f_sistem'];
+function tabbar(){if(S.m==='srf'){const F5=[['f_main','flame',T('Fırın','Furnace')],['f_sic','therm',T('Sıcaklık','Temp.')],['f_parti','card',T('Parti','Batch')],['f_bugun','bars',T('Bugün','Today')],['f_sistem','wifi',T('Sistem','System')]];return `<div class="tab">${F5.map(x=>`<button data-go="${x[0]}" class="${S.screen===x[0]?'on':''}">${I(x[1])}<span>${x[2]}</span></button>`).join('')}</div>`}const L5=[['tezgah','clock',T('Tezgah','Machine')],['guc','bolt',T('Güç','Power')],['parti','card',T('Parti','Batch')],['bugun','bars',T('Bugün','Today')],['sistem','wifi',T('Sistem','System')]];return `<div class="tab">${L5.map(x=>`<button data-go="${x[0]}" class="${S.screen===x[0]?'on':''}">${I(x[1])}<span>${x[2]}</span></button>`).join('')}</div>`}
 function sheet(){
  const o=[['run',T('Çalışıyor','Running'),T('Normal üretim','Normal production')],['feed',T('Besleme durdu','Feed stopped'),T('Duruş nedeni sorulur','Asks for the stop reason')],['fault',T('Motor hatası','Motor fault'),T('PLC alarmı, neden otomatik','PLC alarm, reason automatic')],['dip',T('Güç düşüşü','Power dip'),T('14,1 kW, uyarı gelir','14.1 kW, alert shown')],['disc',T('PLC bağlantısı koptu','PLC link lost'),T('Veri eski uyarısı','Stale-data warning')]];
- return `<div class="sheet"><div><div style="font-size:20px;font-weight:700;margin-bottom:4px">${T('Demo senaryosu','Demo scenario')}</div><div style="font-size:13px;color:${SUB};margin-bottom:12px">${T('Müşteriye durumları canlı göstermek için.','To show customers the states live.')}</div>${o.map(x=>`<button data-mode="${x[0]}" style="display:flex;width:100%;justify-content:space-between;align-items:center;min-height:56px;padding:0 14px;border-radius:16px;margin-top:8px;background:${(S.mode===x[0]||(x[0]==='disc'&&S.disc))?'#fff1e3':'#f5f5f7'}"><span style="font-weight:700;font-size:16px">${x[1]}</span><span style="font-size:12px;color:${SUB}">${x[2]}</span></button>`).join('')}<div style="margin-top:12px">${btn(T('Kapat','Close'),'closesheet',false)}</div></div></div>`;
+ return `<div class="sheet"><div><div style="font-size:20px;font-weight:700;margin-bottom:4px">${T('Demo senaryosu','Demo scenario')}</div><div style="font-size:13px;color:${SUB};margin-bottom:12px">${T('Müşteriye durumları canlı göstermek için.','To show customers the states live.')}</div>${o.map(x=>`<button data-mode="${x[0]}" style="display:flex;width:100%;justify-content:space-between;align-items:center;min-height:56px;padding:0 14px;border-radius:16px;margin-top:8px;background:${(S.mode===x[0]||(x[0]==='disc'&&S.disc))?'#fff1e3':'#f5f5f7'}"><span style="font-weight:700;font-size:16px">${x[1]}</span><span style="font-size:12px;color:${SUB}">${x[2]}</span></button>`).join('')}<div style="margin-top:12px">${btn(T('Kapat','Close'),'closesheet',false,'width:100%')}</div></div></div>`;
 }
 function render(){
  const app=$('#app');const sc=app.querySelector('.scr');const keep=sc?sc.scrollTop:0;
- const fn={tezgah,guc,parti,bugun,sistem,durus:()=>durus(false),diger:()=>durus(true),kayit,kayitlar,olaylar}[S.screen];
+ const fn={sec,f_main:fmain,f_sic:fsic,f_parti:fparti,f_rapor:frapor,f_bugun:fbugun,f_olaylar:folaylar,f_sistem:fsistem,f_bakim:fbakim,f_durus:()=>fdurus(false),f_diger:()=>fdurus(true),f_kayit:fkayit,f_alarm:falarm,tezgah,guc,parti,bugun,sistem,durus:()=>durus(false),diger:()=>durus(true),kayit,kayitlar,olaylar}[S.screen];
  let body=fn();
  let banner=S.disc?`<div style="background:#ffe5e3;color:${REDT};font-size:13px;font-weight:600;padding:8px 16px;text-align:center">${T('Veri eski · PLC ile bağlantı yok','Stale data · no PLC link')}</div>`:'';
- app.innerHTML=`${banner}<div class="scr" style="position:relative">${body}</div>${MAIN.includes(S.screen)?tabbar():''}${S.toast?`<div class="toast" style="${S.toastSeen?'animation:none':''}"><div style="font-size:12px;opacity:.75;font-weight:600">PULSE · ${S.toast[0]}</div><div style="font-size:16px;font-weight:700;margin-top:2px">${S.toast[1]}</div><div style="font-size:13px;opacity:.9;margin-top:2px">${S.toast[2]}</div></div>`:''}${S.sheet?sheet():''}`;
+ app.innerHTML=`${banner}<div class="scr" style="position:relative">${body}</div>${MAIN.includes(S.screen)||MAINF.includes(S.screen)?tabbar():''}${S.toast?`<div class="toast" style="${S.toastSeen?'animation:none':''}"><div style="font-size:12px;opacity:.75;font-weight:600">PULSE · ${S.toast[0]}</div><div style="font-size:16px;font-weight:700;margin-top:2px">${S.toast[1]}</div><div style="font-size:13px;opacity:.9;margin-top:2px">${S.toast[2]}</div></div>`:''}${S.sheet?(S.m==='srf'?fsheet():sheet()):''}`;
  const n=app.querySelector('.scr');if(n&&S.keepScroll!==false)n.scrollTop=keep;
  const ta=$('#otherTxt');if(ta){ta.oninput=()=>{S.otherText=ta.value;$('#cnt').textContent=ta.value.length+' / 120'}}
  document.documentElement.lang=S.lang;
 }
-function go(s){S.screen=s;S.keepScroll=false;render();S.keepScroll=true}
+function go(s){if(s.startsWith('f_'))S.m='srf';else if(s!=='sec')S.m='hd';S.screen=s;S.keepScroll=false;render();S.keepScroll=true}
 function notify(a,b,c){S.toast=[a,b,c];S.toastSeen=false;render();S.toastSeen=true;clearTimeout(S.tt);S.tt=setTimeout(()=>{S.toast=null;render()},4500)}
 function setMode(m){
+ if(m.startsWith('f:'))return fMode(m.slice(2));
  S.sheet=false;
  if(m==='disc'){S.disc=true;ev('PLC bağlantısı kesildi','PLC connection lost','','r');notify(T('SİSTEM','SYSTEM'),T('PLC bağlantısı kesildi','PLC connection lost'),T('Veriler yerelde saklanır.','Data is kept locally.'));return}
  S.disc=false;
@@ -199,6 +200,7 @@ function setMode(m){
 }
 function closeOpen(){const o=S.open;if(!o)return;const d=stopOpenSec();const x={t:o.t,dur:Math.max(1,d),key:o.key,guess:o.key===null?'feed':undefined,note:o.note,src:o.key==='fault'?'plc':'op'};S.stops.unshift(x);S.open=null;save()}
 function act(a,el){
+ if(a.startsWith('f_'))return fAct(a);
  if(a==='pend'){const p=S.stops.find(s=>s.key===null);if(S.open&&S.open.key===null){S.reasonSel='feed';go('durus')}else if(p){S.reasonSel='feed';go('durus')}}
  else if(a==='savestop'){
   let tgt=S.stops.find(s=>s.key===null);const open=S.open&&S.open.key===null;
@@ -216,9 +218,10 @@ function act(a,el){
 function endBatch(){if(!S.batchNo)return;S.batchHist.unshift([S.batchNo,Math.round(batchCount()),(S.batchStartT||'09:48')+' – '+nowT(),S.rej]);ev(S.batchNo+' bitti',S.batchNo+' finished',[nf(batchCount())+' adet',nf(batchCount())+' pcs'],'b');S.batchNo=null;S.rej=0;save()}
 document.addEventListener('click',e=>{
  if(e.target.classList&&e.target.classList.contains('sheet')){S.sheet=false;return render()}
- const t=e.target.closest('[data-go],[data-act],[data-reason],[data-mode],[data-lang]');if(!t)return;
+ const t=e.target.closest('[data-go],[data-act],[data-reason],[data-freason],[data-mode],[data-lang]');if(!t)return;
  if(t.dataset.go)return go(t.dataset.go);
  if(t.dataset.reason){S.reasonSel=t.dataset.reason;S.screen=t.dataset.reason==='other'?'diger':'durus';render();if(t.dataset.reason==='other'){const ta=$('#otherTxt');if(ta)ta.focus()}return}
+ if(t.dataset.freason){S.fsel=t.dataset.freason;S.screen=t.dataset.freason==='other'?'f_diger':'f_durus';render();if(t.dataset.freason==='other'){const ta=$('#otherTxt');if(ta)ta.focus()}return}
  if(t.dataset.mode)return setMode(t.dataset.mode);
  if(t.dataset.lang){S.lang=t.dataset.lang;save();return render()}
  if(t.dataset.act)act(t.dataset.act,t);
@@ -233,17 +236,245 @@ function tick(){
   if(S.batchNo&&batchCount()>=S.target){endBatch();notify(T('PARTİ','BATCH'),T('Parti tamamlandı','Batch completed'),T('Yeni parti seçilmedi. Şefe uyarı gönderildi.','No new batch chosen. Supervisor alerted.'))}
  }
  if(S.tick%3===0){S.hist.shift();S.hist.push(S.power)}
- if(['tezgah','guc','bugun','sistem','kayitlar'].includes(S.screen)&&!S.sheet)render();
+ fTick();
+ if(['tezgah','guc','bugun','sistem','kayitlar','sec','f_main','f_sic','f_bugun','f_sistem','f_olaylar','f_parti','f_alarm'].includes(S.screen)&&!S.sheet)render();
 }
-function boot(){init();S.pending=qLoad().length;render();flush().then(()=>{if(S.screen==='sistem')render()});setInterval(()=>flush(),30000);setInterval(tick,1000);if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
+function boot(){init();finit();S.screen='sec';S.pending=qLoad().length;render();flush().then(()=>{if(S.screen==='sistem')render()});setInterval(()=>flush(),30000);setInterval(tick,1000);if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}// ===== MAKİNE SEÇİMİ + FIRIN (FSC0123) =====
+const HEAT='#ff7a1a',COOL='#4cc3ff';
+const FR=[['up',['Ön hat bekleniyor (yağ giderme)','Waiting for upstream (degreaser)']],['down',['Arka hat dolu (asitleme)','Downstream full (pickling)']],['set',['Ayar / parametre değişimi','Setup / parameter change']],['clean',['Temizlik ve bant kontrolü','Cleaning and belt check']],['qc',['İlk parti kontrolü','First-batch check']]];
+const FAUTO={heat:['Planlı ısınma','Planned warm-up'],fan:['Fan arızası','Fan fault'],estop:['Acil stop','Emergency stop'],cool:['Soğutma döngüsü','Cooling cycle']};
+const frName=k=>k==='other'?T('Diğer','Other'):(FR.find(x=>x[0]===k)||[k,FAUTO[k]||[k,k]])[1][S.lang==='en'?1:0];
+const FKEY=KEY+'-f';
+const fn1=n=>(Math.round(n*10)/10).toFixed(1).replace('.',S.lang==='en'?'.':',');
+function fsave(){try{localStorage.setItem(FKEY,JSON.stringify({tasks:S.f.tasks,stops:S.f.stops,bhist:S.f.bhist}))}catch(e){}}
+function finit(){
+ let sv={};try{sv=JSON.parse(localStorage.getItem(FKEY))||{}}catch(e){}
+ const f=S.f={mode:'prod',t:0,set:[250,250],h:[250.4,249.6],ht:[258,256],pw:[41,47],fan:[1,1],cf:[1,1],belt:1,hz:[[],[]],cool:0,batch:'F-2218',bStart:'08:12',
+  st:{min:247.2,max:253.1,sum:250.4*1000,n:1000,inb:992},cal:'9×19 mm',hours:3812,kwh:412,ready:21420,plan:23400,idleS:0,open:null,alarms:3,
+  tasks:sv.tasks||{},stops:sv.stops||[{t:'09:21',dur:300,key:'up',src:'op'},{t:'07:58',dur:1260,key:'qc',src:'op'},{t:'06:02',dur:2460,key:'heat',src:'plc'}],
+  bhist:sv.bhist||[['F-2217','06:04 – 08:10','248,9','250,2','252,6',99.6,1],['F-2216','03:50 – 05:58','247,8','250,1','253,0',99.1,1],['F-2215','01:35 – 03:46','231,2','248,7','252,4',91.3,0]],
+  events:[['09:26',['Üretime devam etti','Production resumed'],'','g'],['09:21',['Bant durdu · 5 dk','Belt stopped · 5 min'],['neden: ön hat','reason: upstream'],'a'],['08:12',['F-2218 başladı','F-2218 started'],['9×19 mm · 250/250 °C','9×19 mm · 250/250 °C'],'b'],['08:09',['Üretime hazır','Ready for production'],['iki bölge band içinde','both zones in band'],'g'],['06:02',['Isınma başladı','Warm-up started'],['41 dk sürdü','took 41 min'],'a']],lastSaved:null};
+ for(let i=0;i<60;i++){f.hz[0].push(250+Math.sin(i*.9)*1.4);f.hz[1].push(250+Math.cos(i*.7)*1.6)}
+}
+function fev(tr,en,sub,c){S.f.events.unshift([nowT(),[tr,en],sub||'',c]);if(S.f.events.length>40)S.f.events.pop()}
+const fOpenSec=()=>S.f.open?(Date.now()-S.f.open.start)/1000:0;
+const inBand=i=>Math.abs(S.f.h[i]-S.f.set[i])<=5;
+function fKw(){const f=S.f,run=f.mode!=='estop';return f.pw[0]*.405+f.pw[1]*.27+(run?(f.fan[0]*4+f.fan[1]*4+3+.75+.5):0)}
+function fSt(){
+ const m=S.f.mode;
+ if(m==='heat')return{label:T('Isınıyor','Warming up'),col:AMB,sub:T('Üretime hazırlanıyor','Getting ready for production'),k:'heat'};
+ if(m==='dev')return{label:T('Sapma','Deviation'),col:AMB,sub:T('Bölge 2 band dışında','Zone 2 out of band'),k:'dev'};
+ if(m==='fan')return{label:T('Alarm','Alarm'),col:RED,sub:T('ALARM 14 · B2 sirkülasyon fanı','ALARM 14 · Z2 circulation fan'),k:'fan'};
+ if(m==='estop')return{label:T('Acil stop','Emergency stop'),col:RED,sub:T('ALARM 0 · güvenlik rölesi','ALARM 0 · safety relay'),k:'estop'};
+ if(m==='cool')return{label:T('Soğuyor','Cooling down'),col:'#4cc3ff',sub:T('Soğutma döngüsü','Cooling cycle'),k:'cool'};
+ if(m==='idle')return{label:T('Boş ısınıyor','Heating empty'),col:AMB,sub:T('Yük algılanmadı','No load detected'),k:'idle'};
+ if(m==='wait')return{label:T('Bekliyor','Waiting'),col:AMB,sub:T('Bant durdu, alarm yok','Belt stopped, no alarm'),k:'wait'};
+ return{label:T('Üretimde','In production'),col:GRN,sub:T('İki bölge band içinde','Both zones in band'),k:'prod'};
+}
+function fTick(){
+ const f=S.f,m=f.mode;f.t++;
+ for(let i=0;i<2;i++){
+  let tg=f.set[i],k=.05,pw=40+4*Math.sin(f.t/7+i);
+  if(m==='heat'){k=.04;pw=Math.abs(f.h[i]-f.set[i])>3?100:55}
+  else if(m==='dev'&&i===1){tg=f.set[1]-17;k=.03;pw=100}
+  else if(m==='fan'&&i===1){tg=60;k=.004;pw=0}
+  else if(m==='estop'||m==='cool'){tg=38;k=m==='cool'?.006:.003;pw=0}
+  else if(m==='idle'){pw=28+2*Math.sin(f.t/6)}
+  else if(m==='wait'){pw=33+2*Math.sin(f.t/6)}
+  f.h[i]+=(tg-f.h[i])*k+(Math.random()-.5)*.25;
+  f.pw[i]=pw;
+  const extra=(m==='fan'&&i===1)?Math.max(0,24-f.t%1000*0):0;
+  f.ht[i]=f.h[i]+(pw>0?7+Math.sin(f.t/5+i):1)+(m==='fan'&&i===1?4:0);
+ }
+ f.fan=[1,1];f.cf=[1,1];f.belt=1;
+ if(m==='fan'){f.fan[1]=0;f.belt=0}
+ if(m==='estop'){f.fan=[0,0];f.cf=[0,0];f.belt=0}
+ if(m==='heat'||m==='wait'||m==='cool')f.belt=0;
+ if(m==='cool'){f.cool=Math.max(0,f.cool-1);if(f.cool===0){f.mode='idle'}}
+ if(m==='heat'&&inBand(0)&&inBand(1)){f.mode='prod';f.belt=1;fev('Üretime hazır','Ready for production',['iki bölge band içinde','both zones in band'],'g');notify(T('FIRIN','FURNACE'),T('Üretime hazır','Ready for production'),T('İki bölge band içinde ve kararlı. Besleme başlayabilir.','Both zones are in band and stable. Feeding can start.'))}
+ f.kwh+=fKw()/3600;
+ if(m==='prod'||m==='idle'||m==='wait'){f.ready++}
+ if(m!=='cool')f.plan++;
+ if(m==='idle')f.idleS++;
+ if(m==='prod'&&S.f.batch){const s=f.st,h=f.h[1];s.min=Math.min(s.min,h);s.max=Math.max(s.max,h);s.sum+=h;s.n++;if(inBand(0)&&inBand(1))s.inb++}
+ if(f.t%3===0){for(let i=0;i<2;i++){f.hz[i].shift();f.hz[i].push(f.h[i])}}
+}
+function fMode(m){
+ const f=S.f;S.sheet=false;S.disc=false;
+ if(m==='disc'){S.disc=true;fev('PLC bağlantısı kesildi','PLC connection lost','','r');notify(T('SİSTEM','SYSTEM'),T('PLC bağlantısı kesildi','PLC connection lost'),T('Veriler yerelde saklanır.','Data is kept locally.'));return render()}
+ if(f.open&&m!=='wait'){const o=f.open,d=Math.max(1,fOpenSec());f.stops.unshift({t:o.t,dur:d,key:o.key,src:o.key===null?'op':'plc'});f.open=null}
+ f.mode=m;f.t0=f.t;
+ if(m==='prod'){f.h=[f.set[0]+.4,f.set[1]-.4];fev('Üretime devam etti','Production resumed','','g')}
+ if(m==='heat'){f.h=[118,121];fev('Isınma başladı','Warm-up started','','a');notify(T('FIRIN','FURNACE'),T('Isınma başladı','Warm-up started'),T('Bölgeler 250 °C’ye çıkıyor. Hazır olunca haber verilir.','Zones are heating to 250 °C. You will be told when ready.'))}
+ if(m==='dev'){fev('B2 band dışı · −17 °C','Z2 out of band · −17 °C',['partiye işaret düştü','batch flagged'],'a');notify(T('SICAKLIK','TEMPERATURE'),T('Bölge 2 band dışına çıktı','Zone 2 left the band'),T('Set 250 °C, şimdi yaklaşık 233 °C. Parti incelenmeli olarak işaretlendi.','Set 250 °C, now about 233 °C. The batch is marked for review.'))}
+ if(m==='fan'){f.alarms++;f.open={t:nowT(),start:Date.now(),key:'fan'};fev('ALARM 14 · B2 sirkülasyon fanı','ALARM 14 · Z2 circulation fan',['ısıtıcı kilitlendi, bant durdu','heater inhibited, belt stopped'],'r');notify(T('KRİTİK','CRITICAL'),T('B2 sirkülasyon fanı döndürmüyor','Z2 circulation fan not rotating'),T('ALARM 14. Üretimi durdurun, bakım çağırın.','ALARM 14. Stop production and call maintenance.'))}
+ if(m==='estop'){f.alarms++;f.open={t:nowT(),start:Date.now(),key:'estop'};fev('Acil stop · ALARM 0','Emergency stop · ALARM 0',['fırın sıcak, içerideki kovanlar şartname dışı','furnace hot, cases inside out of spec'],'r');notify(T('KRİTİK','CRITICAL'),T('Acil stop devrede','Emergency stop active'),T('ALARM 0. Fırın sıcak; içerideki kovanlar şartname dışı olabilir.','ALARM 0. The furnace is hot; cases inside may be out of spec.'))}
+ if(m==='cool'){f.cool=3600;fev('Soğutma döngüsü başladı','Cooling cycle started','3 600 sn','b');notify(T('FIRIN','FURNACE'),T('Soğutma döngüsü başladı','Cooling cycle started'),T('3 600 sn bitmeden gücü kesmeyin.','Do not switch the power off before 3,600 s.'))}
+ if(m==='idle'){fev('Fırın boş ısınıyor','Furnace heating empty',['20 dk yük yok','no load for 20 min'],'a');notify(T('ENERJİ','ENERGY'),T('Fırın boş ısınıyor','Furnace is heating empty'),T('20 dakikadır yük algılanmadı. Yaklaşık 20 kW boşa gidiyor.','No load for 20 minutes. About 20 kW is being wasted.'))}
+ if(m==='wait'){f.open={t:nowT(),start:Date.now(),key:null};fev('Bant durdu','Belt stopped',['neden bekliyor','reason pending'],'a');notify(T('DURUŞ','STOP'),T('Bant durdu','Belt stopped'),T('Alarm yok. Nedenini seçmek için dokunun.','No alarm. Tap to choose the reason.'))}
+ fsave();render();
+}
+function fAct(a){
+ const f=S.f;
+ if(a==='f_pend'){S.fsel='up';go('f_durus')}
+ else if(a==='f_save'){
+  const k=S.fsel,text=k==='other'?(S.otherText||'').trim():'';const o=f.open;const d=o?Math.max(1,fOpenSec()):300;
+  const rec={t:o?o.t:nowT(),dur:d,key:k,text,src:'op'};
+  if(o&&o.key===null){f.open=null;f.mode='prod';f.belt=1;fev('Üretime devam etti','Production resumed','','g')}
+  f.stops.unshift(rec);f.lastSaved=rec;fsave();
+  const q=qLoad();q.push({machine:'SRF-01',started_at:rec.t,duration_s:Math.round(d),reason_key:k,reason_text:text||null,source:'operator'});qSave(q);S.pending=q.length;flush().then(()=>{if(S.screen==='f_sistem')render()});
+  go('f_kayit')}
+ else if(a==='f_newb'){if(f.batch)fEnd();const n=+f.batch?0:0;f.seqn=(f.seqn||2219);f.batch='F-'+f.seqn;f.seqn++;f.bStart=nowT();f.st={min:f.h[1],max:f.h[1],sum:f.h[1],n:1,inb:1};fev(f.batch+' başladı',f.batch+' started',[f.cal+' · 250/250 °C',f.cal+' · 250/250 °C'],'b');render()}
+ else if(a==='f_endb'){fEnd();render()}
+ else if(a==='f_share'){notify(T('RAPOR','REPORT'),T('Rapor hazır (demo)','Report ready (demo)'),T('Gerçek sistemde PDF olarak paylaşılır.','In the real system it is shared as a PDF.'))}
+ else if(a.startsWith('f_task:')){const id=a.slice(7);f.tasks[id]=f.tasks[id]?0:nowT();fsave();render()}
+ else if(a==='f_ack'){notify(T('FIRIN','FURNACE'),T('Görüldü olarak işaretlendi','Marked as seen'),T('Alarmı makinedeki ALARM RESET düğmesi sıfırlar; telefondan sıfırlanamaz.','Only the ALARM RESET button on the machine resets the alarm.'))}
+}
+function fEnd(){const f=S.f;if(!f.batch)return;const s=f.st,avg=s.sum/s.n,pc=s.inb/s.n*100;f.bhist.unshift([f.batch,f.bStart+' – '+nowT(),fn1(s.min),fn1(avg),fn1(s.max),Math.round(pc*10)/10,pc>=98?1:0]);fev(f.batch+' bitti',f.batch+' finished',[T('ısıl işlem kaydı hazır','heat-treatment record ready'),T('ısıl işlem kaydı hazır','heat-treatment record ready')],'b');f.batch=null;fsave()}
+// görünüm yardımcıları
+const hdr=(t,sub)=>`<div style="padding:60px 20px 0"><div style="font-size:28px;font-weight:700;letter-spacing:-.02em">${t}</div><div style="font-size:14px;color:${SUB};margin-top:4px">${sub}</div></div>`;
+const fcol=(d)=>Math.abs(d)<=5?GRNT:Math.abs(d)<=10?AMBT:REDT;
+const sgn=d=>(d>=0?'+':'−')+fn1(Math.abs(d));
+function curve(arr,W,H,lo,hi,col,sw){return `<polyline points="${arr.map((v,i)=>(i*(W/(arr.length-1))).toFixed(1)+','+(H-(v-lo)/(hi-lo)*H).toFixed(1)).join(' ')}" fill="none" stroke="${col}" stroke-width="${sw||2.2}" stroke-linejoin="round" stroke-linecap="round"/>`}
+function sec(){
+ const f=S.f,si=fSt(),kw=fn1(fKw());
+ const card2=(cls,img,name,sub,chip,col,go)=>`<button data-go="${go}" class="mc ${cls}"><img src="${img}" alt=""><div class="mc-c"><span style="width:8px;height:8px;border-radius:50%;background:${col};display:inline-block"></span>${chip}</div><div class="mc-l"><div class="mc-n">${name}</div><div class="mc-s">${sub}</div></div><div class="mc-a">›</div></button>`;
+ const hs=stateInfo();
+ return `<div style="padding:26px 20px 0;display:flex;justify-content:space-between;align-items:flex-start"><div><div style="font-size:12px;font-weight:700;letter-spacing:.2em;color:${GRNT}">HİDROTİM PULSE</div><div style="font-size:30px;font-weight:800;letter-spacing:-.03em;margin-top:4px">${T('Makine seç','Choose machine')}</div><div style="font-size:14px;color:${SUB};margin-top:4px">${T('Dokunun, canlı verisini görün.','Tap one to see its live data.')}</div></div><span style="display:flex;gap:4px"><button data-lang="tr" style="padding:7px 11px;border-radius:999px;font-size:12px;font-weight:700;background:${S.lang==='tr'?INK:'#e8e8ed'};color:${S.lang==='tr'?'#fff':INK}">TR</button><button data-lang="en" style="padding:7px 11px;border-radius:999px;font-size:12px;font-weight:700;background:${S.lang==='en'?INK:'#e8e8ed'};color:${S.lang==='en'?'#fff':INK}">EN</button></span></div>`
+ +`<div style="padding:16px 16px 6px;display:flex;flex-direction:column;gap:14px">`
+ +card2('mc-hd','img/machine-cut.webp','HD3040',T('Ağız tavlama · TZ-01','Mouth annealing · TZ-01'),hs.label+' · '+nf(batchCount())+' / '+nf(S.target),hs.col,'tezgah')
+ +card2('mc-sr','img/furnace-cut.webp',T('Gerilim giderme fırını','Stress relieving furnace'),'FSC0123 · '+T('PCP hattı','PCP line'),si.label+' · '+Math.round(f.h[0])+' / '+Math.round(f.h[1])+' °C',si.col,'f_main')
+ +`</div><div style="text-align:center;font-size:12px;color:${SUB};margin:8px 0 14px">${T('Gösterim verisi · demo','Demo data')}</div>`;
+}
+function fmain(){
+ const f=S.f,si=fSt(),m=f.mode;
+ const gl=m==='cool'?'rgba(76,195,255,.35)':m==='estop'||m==='fan'?'rgba(255,69,58,.4)':'rgba(255,122,26,.42)';
+ const tag=(i,l)=>{const d=f.h[i]-f.set[i];return `<div class="tg" style="left:${l}%;border-color:${fcol(d)==GRNT?'rgba(48,209,88,.7)':fcol(d)==AMBT?'rgba(255,159,10,.8)':'rgba(255,69,58,.8)'}"><b>B${i+1}</b> ${Math.round(f.h[i])}°</div>`};
+ let b=top(T('Fırın','Furnace'),nowTS());
+ b+=`<div class="fh" style="--gl:${gl}"><div class="fc"><span style="width:9px;height:9px;border-radius:50%;background:${si.col};display:inline-block"></span>${si.label}</div><div class="fid">FSC0123 · PCP</div><img src="img/furnace-cut.webp" class="fimg" alt=""><div class="fg"></div>${tag(1,49)}${tag(0,75)}<div class="tg tc" style="left:20%">❄ ${f.cf[0]&&f.cf[1]?T('Soğutma','Cooling'):T('Soğutma kapalı','Cooling off')}</div><div class="fl"><span>‹ ${T('ÇIKIŞ','OUT')}</span><i></i><span>${T('GİRİŞ','IN')} ›</span></div><div class="fn">${T('Gerilim giderme fırını','Stress relieving furnace')}</div><div class="fs">${si.sub}</div></div>`;
+ const zc=i=>{const d=f.h[i]-f.set[i];return `<div class="zc"><div class="zt">${T('BÖLGE','ZONE')} ${i+1}</div><div class="zv">${Math.round(f.h[i])}<span>°C</span></div><div class="zs"><span style="color:${fcol(d)}">${sgn(d)}°</span> · ${T('set','set')} ${f.set[i]}</div><div style="margin-top:10px">${bar(f.pw[i],HEAT)}</div><div class="zp">${T('Isıtıcı','Heater')} %${Math.round(f.pw[i])}</div></div>`};
+ b+=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 16px 0">${zc(0)}${zc(1)}</div>`;
+ if(m==='fan'||m==='estop'){b+=`<button data-go="f_alarm" class="press" style="display:block;width:calc(100% - 32px);margin:14px 16px 0;text-align:left;background:#fff;border:2px solid ${RED};border-radius:24px;padding:16px 18px"><div style="display:flex;justify-content:space-between"><span style="font-size:12px;font-weight:700;color:${REDT};letter-spacing:.04em">${m==='fan'?'ALARM 14':'ALARM 0'}</span><span style="font-size:18px;font-weight:700">${dur(fOpenSec())}</span></div><div style="font-size:17px;font-weight:600;margin-top:6px">${m==='fan'?T('Bölge 2 sirkülasyon fanı dönmüyor','Zone 2 circulation fan not rotating'):T('Güvenlik rölesi aktif değil','Safety relay is not active')}</div><div style="font-size:14px;color:${SUB};margin-top:4px">${m==='fan'?T('Isıtıcı kilitlendi, bant durdu.','Heater inhibited, belt stopped.'):T('Acil stop ya da limit termostat. Fırın sıcak.','Emergency stop or limit thermostat. Furnace hot.')} <b style="color:${ORT}">${T('Ayrıntı','Details')} ›</b></div></button>`}
+ if(m==='wait'){b+=`<div style="margin:14px 16px 0;background:#fff;border-radius:24px;overflow:hidden"><button data-act="f_pend" class="press" style="display:flex;width:100%;justify-content:space-between;align-items:center;background:#fff1e3;padding:15px 18px;min-height:44px"><div><div style="font-size:12px;font-weight:700;color:${AMBT};letter-spacing:.04em">${T('NEDEN BEKLİYOR','WHY IT IS WAITING')}</div><div style="font-size:15px;font-weight:600;margin-top:3px">${f.open?f.open.t:nowT()} · ${T('Bant durdu','Belt stopped')} · ${dur(fOpenSec())}</div></div><div style="font-size:15px;font-weight:700;color:${ORT}">${T('Seç','Choose')} ›</div></button></div>`}
+ if(m==='heat'){const p=Math.min(100,Math.max(0,(f.h[0]-118)/(f.set[0]-118)*100));b+=card(`<div style="padding:16px 18px"><div style="display:flex;justify-content:space-between"><span style="font-size:12px;font-weight:700;color:${AMBT};letter-spacing:.04em">${T('ISINMA','WARM-UP')}</span><b>%${Math.round(p)}</b></div><div style="margin:10px 0">${bar(p,HEAT)}</div><div style="font-size:13px;color:${SUB}">${T('İki bölge ±5 °C bandına girip 5 dk kararlı kalınca üretime hazır sayılır.','Ready when both zones are within ±5 °C and stable for 5 min.')}</div></div>`)}
+ if(m==='cool'){const r=f.cool;b+=card(`<div style="padding:16px 18px;text-align:center"><div style="font-size:12px;font-weight:700;color:#0a6ebd;letter-spacing:.04em">${T('SOĞUTMA DÖNGÜSÜ','COOLING CYCLE')}</div><div style="font-size:44px;font-weight:700;letter-spacing:-.03em;margin-top:4px">${nf(r)}<span style="font-size:16px;color:${SUB};font-weight:500"> / 3 600 ${T('sn','s')}</span></div><div style="margin-top:10px">${bar((3600-r)/36,COOL)}</div><div style="font-size:13px;color:${REDT};font-weight:600;margin-top:10px">${T('Süre dolmadan ana şalteri kapatmayın.','Do not switch the main off before it ends.')}</div></div>`)}
+ if(m==='dev'){b+=card(`<div style="padding:16px 18px"><div style="font-size:12px;font-weight:700;color:${AMBT};letter-spacing:.04em">${T('SICAKLIK SAPMASI','TEMPERATURE DEVIATION')}</div><div style="font-size:17px;font-weight:600;margin-top:6px">${T('Bölge 2 set değerin','Zone 2 is')} ${fn1(f.set[1]-f.h[1])} °C ${T('altında','below set')}</div><div style="font-size:14px;color:${SUB};margin-top:4px">${f.batch?f.batch+' · ':''}${T('Parti “incelenmeli” olarak işaretlendi.','The batch is marked “review”.')}</div></div>`)}
+ if(m==='idle'){b+=card(`<div style="padding:16px 18px"><div style="font-size:12px;font-weight:700;color:${AMBT};letter-spacing:.04em">${T('ENERJİ','ENERGY')}</div><div style="font-size:17px;font-weight:600;margin-top:6px">${T('Fırın boş ısınıyor','Furnace is heating empty')}</div><div style="font-size:14px;color:${SUB};margin-top:4px">${T('Yük algılanmadı. Tahmini boşa giden güç','No load detected. Estimated wasted power')} ${fn1(fKw())} kW <i>(${T('tahmini','estimated')})</i></div></div>`)}
+ const ok=(v)=>v?`<span style="color:${GRNT}">●</span>`:`<span style="color:${REDT}">●</span>`;
+ const hb=[[T('Fan B1','Fan Z1'),f.fan[0]],[T('Fan B2','Fan Z2'),f.fan[1]],[T('Soğutma giriş','Cool in'),f.cf[0]],[T('Soğutma çıkış','Cool out'),f.cf[1]],[T('Bant','Belt'),f.belt],[T('Termostat','Limit stat'),1]];
+ b+=card(`<div style="padding:14px 18px 8px"><div style="font-size:12px;font-weight:700;color:${SUB};letter-spacing:.05em;margin-bottom:6px">${T('YAN SİSTEMLER','AUXILIARIES')}</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">${hb.map(x=>`<div style="background:#f5f5f7;border-radius:14px;padding:10px 12px;font-size:12px"><div style="color:${SUB}">${x[0]}</div><div style="font-weight:700;font-size:14px;margin-top:2px">${ok(x[1])} ${x[0]===T('Termostat','Limit stat')?T('Normal','Normal'):x[0]===T('Bant','Belt')?(x[1]?T('Dönüyor','Running'):T('Durdu','Stopped')):(x[1]?T('Çalışıyor','Running'):T('Durdu','Stopped'))}</div></div>`).join('')}</div></div>`);
+ b+=card(`<div style="padding:4px 18px">${row(T('Bölgede kalış','Time in furnace'),'≈ 28 '+T('dk','min')+' ('+T('tahmini','est.')+')',INK,true)}${row(T('Toplam ısıtıcı gücü','Total heater power'),fn1(f.pw[0]*.405+f.pw[1]*.27)+' kW')}${row(T('Bugün hazır süre','Ready today'),'%'+fn1(f.ready/f.plan*100),GRNT)}</div>`);
+ return b+foot();
+}
+function fsic(){
+ const f=S.f,W=Math.min(340,(document.getElementById('app').clientWidth||390)-70),H=170;
+ const all=f.hz[0].concat(f.hz[1]);const lo=Math.floor(Math.min(...all,f.set[0]-12)/5)*5,hi=Math.ceil(Math.max(...all,f.set[0]+12)/5)*5;
+ const Y=v=>H-(v-lo)/(hi-lo)*H;
+ let s=`<rect x="0" y="${Y(f.set[0]+5)}" width="${W}" height="${Y(f.set[0]-5)-Y(f.set[0]+5)}" fill="#e8f7ed"/><line x1="0" x2="${W}" y1="${Y(f.set[0])}" y2="${Y(f.set[0])}" stroke="${INK}" stroke-dasharray="4 4"/>`;
+ [lo,(lo+hi)/2,hi].forEach(v=>s+=`<text x="0" y="${Math.min(H-2,Math.max(10,Y(v)-3))}" font-size="10" fill="${SUB}">${Math.round(v)}°</text>`);
+ s+=curve(f.hz[0],W,H,lo,hi,'#ff9f0a')+curve(f.hz[1],W,H,lo,hi,'#ff453a');
+ const std=a=>{const x=a.slice(-20),m=x.reduce((p,c)=>p+c,0)/x.length;return Math.sqrt(x.reduce((p,c)=>p+(c-m)**2,0)/x.length)};
+ const sd=Math.max(std(f.hz[0]),std(f.hz[1])),dT=f.ht[1]-f.h[1],bad=f.mode==='fan';
+ const si=fSt();
+ const inner=`<div style="padding:18px 20px 14px"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div style="font-size:12px;font-weight:600;color:${SUB};letter-spacing:.05em">${T('HAZNE SICAKLIĞI','CHAMBER TEMPERATURE')}</div><div style="font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1.05;margin-top:2px">${Math.round(f.h[0])} · ${Math.round(f.h[1])} <span style="font-size:16px;color:${SUB};font-weight:500">°C</span></div></div>${inBand(0)&&inBand(1)?pill(T('Band içinde','In band'),'#e8f7ed',GRNT):pill(T('Band dışı','Out of band'),'#fff1e3',AMBT)}</div><svg width="${W}" height="${H+6}" viewBox="0 0 ${W} ${H+6}" style="margin-top:10px" role="img" aria-label="${T('Son 60 dakika sıcaklık grafiği','Temperature chart, last 60 minutes')}">${s}</svg><div style="display:flex;gap:14px;font-size:11px;color:${SUB};margin-top:2px"><span><span style="color:#ff9f0a">●</span> B1</span><span><span style="color:#ff453a">●</span> B2</span><span>▭ ${T('±5 °C bandı','±5 °C band')}</span><span>−60 ${T('dk','min')} → ${T('şimdi','now')}</span></div></div>`;
+ let b=top(T('Sıcaklık','Temperature'),nowTS())+hero(`<span>${dot(si.col)}${si.label}</span>`,T('Set','Set')+' '+f.set[0]+' / '+f.set[1]+' °C',inner);
+ const tile=(a,v,c)=>`<div style="flex:1;background:#f5f5f7;border-radius:16px;padding:12px 14px"><div style="font-size:12px;color:${SUB}">${a}</div><div style="font-size:19px;font-weight:700;margin-top:3px;color:${c||INK}">${v}</div></div>`;
+ b+=card(`<div style="padding:14px 18px"><div style="display:flex;gap:10px">${tile(T('Isıtıcı termokuplu','Heater thermocouple'),Math.round(f.ht[0])+' · '+Math.round(f.ht[1])+' °C')}${tile(T('Isıtıcı gücü','Heater power'),'%'+Math.round(f.pw[0])+' · %'+Math.round(f.pw[1]))}</div><div style="display:flex;gap:10px;margin-top:10px">${tile(T('Kararlılık','Stability'),'±'+fn1(sd)+' °C',sd<=1?GRNT:AMBT)}${tile(T('Hava dolaşımı','Air circulation'),bad?T('Şüpheli','Suspect'):T('Normal','Normal'),bad?REDT:GRNT)}</div><div style="font-size:12px;color:${SUB};margin-top:10px;line-height:1.45">${T('Hava dolaşımı, ısıtıcı ile hazne termokuplu farkından ('+fn1(dT)+' °C) tahmin edilir; eşik pilotta öğrenilir.','Air circulation is estimated from the heater–chamber thermocouple gap ('+fn1(dT)+' °C); the threshold is learned at the pilot.')}</div></div>`);
+ const mx=Math.max(f.h[0],f.h[1]),X=v=>v/400*(W);
+ const LM=[[350,T('Set üst sınırı','Set maximum'),'#8e8e93'],[380,T('Kritik denetim (PLC)','Critical supervision (PLC)'),'#ff9f0a'],[400,T('Limit termostat','Limit thermostat'),'#ff453a']];
+ b+=card(`<div style="padding:14px 18px 12px"><div style="font-size:17px;font-weight:700">${T('Güvenlik sınırları','Safety limits')}</div><svg width="${W}" height="36" viewBox="0 0 ${W} 36" style="margin-top:8px"><rect x="0" y="12" width="${W}" height="10" rx="5" fill="#ececf0"/><rect x="0" y="12" width="${X(mx)}" height="10" rx="5" fill="${HEAT}"/>${LM.map(a=>`<line x1="${X(a[0])}" x2="${X(a[0])}" y1="6" y2="28" stroke="${a[2]}" stroke-width="2.5"/>`).join('')}</svg>${LM.map(a=>`<div style="display:flex;align-items:center;gap:8px;font-size:13px;margin-top:6px"><span style="width:10px;height:10px;border-radius:3px;background:${a[2]}"></span><span style="flex:1">${a[1]}</span><b>${a[0]} °C</b></div>`).join('')}</div>`);
+ b+=`<div class="imc"><img src="img/srf-fans.webp" alt=""><div><div style="font-size:15px;font-weight:700">${T('Sirkülasyon fanları','Circulation fans')}</div><div style="font-size:12px;color:${SUB};margin-top:2px">${T('Her bölgede 4 kW fan; ısıtıcı yalnızca fan dönerken çalışır.','A 4 kW fan per zone; heaters run only while the fan turns.')}</div></div></div>`;
+ return b+foot();
+}
+function fstat(){const s=S.f.st,avg=s.sum/s.n,pc=s.inb/s.n*100;return{min:s.min,avg,max:s.max,pc,ok:pc>=98&&S.f.mode!=='dev'}}
+function fparti(){
+ const f=S.f,st=fstat();let inner;
+ if(f.batch)inner=`<div style="padding:14px 20px"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:26px;font-weight:700;letter-spacing:-.02em">${f.batch}</div>${st.ok?pill(T('Uygun gidiyor','On track'),'#e8f7ed',GRNT):pill(T('İncelenmeli','Review'),'#fff1e3',AMBT)}</div><div style="margin-top:6px;font-size:14px;color:${SUB}">${f.cal} · ${f.set[0]}/${f.set[1]} °C · ${f.bStart}</div><div style="margin-top:12px;font-size:44px;font-weight:700;letter-spacing:-.04em;line-height:1">%${fn1(st.pc)}<span style="font-size:16px;color:${SUB};font-weight:500;letter-spacing:0"> ${T('band içinde','in band')}</span></div><div style="margin-top:12px">${bar(st.pc,st.ok?GRN:AMB)}</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #f0f0f2"><div><div style="font-size:12px;color:${SUB}">${T('En düşük','Lowest')}</div><div style="font-size:17px;font-weight:700">${fn1(st.min)}°</div></div><div><div style="font-size:12px;color:${SUB}">${T('Ortalama','Average')}</div><div style="font-size:17px;font-weight:700">${fn1(st.avg)}°</div></div><div><div style="font-size:12px;color:${SUB}">${T('En yüksek','Highest')}</div><div style="font-size:17px;font-weight:700">${fn1(st.max)}°</div></div></div></div>`;
+ else inner=`<div style="padding:20px"><div style="font-size:18px;font-weight:700">${T('Parti seçilmedi','No batch selected')}</div><div style="font-size:14px;color:${SUB};margin-top:6px">${T('Aşağıdan yeni partiyi başlatın.','Start a new batch below.')}</div></div>`;
+ let b=top(T('Parti','Batch'),nowT())+hero(T('Isıl işlem kaydı','Heat-treatment record'),T('Kalibre','Caliber')+' '+f.cal,inner);
+ b+=card(`<div style="padding:12px 18px"><div style="display:flex;gap:10px">${f.batch?`<button data-go="f_rapor" class="press" style="flex:1.2;display:flex;align-items:center;justify-content:center;height:52px;border-radius:16px;background:#e8e8ed;font-size:16px;font-weight:600">${T('Kaydı aç','Open record')}</button>`:''}${btn(f.batch?T('Partiyi bitir','End batch'):T('Yeni parti','New batch'),f.batch?'f_endb':'f_newb',!!f.batch===false,'flex:1')}</div><div style="font-size:12px;color:${SUB};margin-top:8px;line-height:1.45">${T('Kalibre ve set değerleri kayıtlı reçeteyle karşılaştırılır; fark olursa “reçete dışı ayar” uyarısı verilir.','Caliber and set values are compared with the saved recipe; a difference raises a “recipe mismatch” alert.')}</div></div>`);
+ b+=card(`<div style="padding:10px 18px 2px"><div style="font-size:12px;font-weight:700;color:${SUB};letter-spacing:.05em">${T('ÖNCEKİ PARTİLER','PREVIOUS BATCHES')}</div>${f.bhist.slice(0,4).map(h=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid #f0f0f2;margin-top:8px"><div><div style="font-size:16px;font-weight:700">${h[0]}</div><div style="font-size:12px;color:${SUB}">${h[1]} · ${h[2]}–${h[4]}°</div></div><div style="text-align:right">${h[6]?pill(T('UYGUN','OK'),'#e8f7ed',GRNT):pill(T('İNCELENMELİ','REVIEW'),'#fff1e3',AMBT)}<div style="font-size:12px;color:${SUB};margin-top:3px">%${String(h[5]).replace('.',S.lang==='en'?'.':',')} ${T('band içi','in band')}</div></div></div>`).join('')}</div>`);
+ return b;
+}
+function frapor(){
+ const f=S.f,st=fstat(),W=Math.min(330,(document.getElementById('app').clientWidth||390)-80),H=90;
+ const lo=Math.min(...f.hz[1],f.set[1]-8),hi=Math.max(...f.hz[1],f.set[1]+8);
+ let c=`<rect x="0" y="${H-(f.set[1]+5-lo)/(hi-lo)*H}" width="${W}" height="${10/(hi-lo)*H}" fill="#e8f7ed"/>`+curve(f.hz[1],W,H,lo,hi,'#ff453a',2);
+ const rows=[[T('Parti','Batch'),f.batch||'—'],[T('Kalibre','Caliber'),f.cal],[T('Set sıcaklık B1 / B2','Set temp. Z1 / Z2'),f.set[0]+' / '+f.set[1]+' °C'],[T('Bant hızı (ayar)','Belt speed (setting)'),'%48'],[T('Bölgede kalış','Time in furnace'),'≈ 28 '+T('dk (tahmini)','min (est.)')],[T('En düşük / ort. / en yüksek','Min / avg / max'),fn1(st.min)+' / '+fn1(st.avg)+' / '+fn1(st.max)+' °C'],[T('Band içinde kalma','Time in band'),'%'+fn1(st.pc)],[T('Sonuç','Result'),st.ok?T('UYGUN','OK'):T('İNCELENMELİ','REVIEW'),st.ok?GRNT:AMBT]];
+ return back('f_parti')+hdr(T('Isıl işlem kaydı','Heat-treatment record'),(f.batch||'—')+' · '+T('taslak','draft'))+card(`<div style="padding:6px 18px 10px">${rows.map((r,i)=>row(r[0],r[1],r[2]||INK,i===0)).join('')}<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="margin-top:8px"><title>${T('Parti sıcaklık eğrisi','Batch temperature curve')}</title>${c}</svg><div style="font-size:11px;color:${SUB};margin-top:4px">${T('Yeşil bant: set ±5 °C','Green band: set ±5 °C')}</div></div>`)+`<div style="margin:12px 16px 0">${btn(T('PDF olarak paylaş','Share as PDF'),'f_share',true,'width:100%')}</div><div style="font-size:12px;color:${SUB};text-align:center;margin:10px 24px 0;line-height:1.45">${T('Tolerans ve süreler öneridir; proses sorumlusuyla pilotta kesinleşir.','Tolerance and times are proposals, to be fixed with the process owner at the pilot.')}</div>`;
+}
+function fbugun(){
+ const f=S.f,rd=f.ready/f.plan*100;
+ const lm={};f.stops.forEach(s=>lm[s.key]=(lm[s.key]||0)+s.dur);if(f.open)lm[f.open.key===null?'up':f.open.key]=(lm[f.open.key===null?'up':f.open.key]||0)+fOpenSec();
+ const ks=Object.keys(lm).sort((a,b)=>lm[b]-lm[a]),mx=lm[ks[0]]||1,tot=ks.reduce((a,k)=>a+lm[k],0);
+ const kwh=f.kwh,idleKwh=f.idleS/3600*fKw();
+ const inner=`<div style="padding:18px 20px 14px"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div style="font-size:12px;font-weight:600;color:${SUB};letter-spacing:.05em">${T('ÜRETİME HAZIR SÜRE','READY TIME')}</div><div style="font-size:46px;font-weight:700;letter-spacing:-.03em;line-height:1.05;margin-top:2px">%${fn1(rd)}</div></div>${pill(T('Bugün','Today'),'#e8f7ed',GRNT)}</div><div style="display:flex;margin-top:14px;padding-top:12px;border-top:1px solid #f0f0f2"><div style="flex:1"><div style="font-size:12px;color:${SUB}">${T('Isınma','Warm-up')}</div><div style="font-size:19px;font-weight:700;margin-top:3px">41 ${T('dk','min')}</div></div><div style="flex:1"><div style="font-size:12px;color:${SUB}">${T('Enerji','Energy')} <i>(${T('tahmini','est.')})</i></div><div style="font-size:19px;font-weight:700;margin-top:3px">${nf(kwh)} kWh</div></div><div style="flex:1"><div style="font-size:12px;color:${SUB}">${T('Boş ısınma','Empty heating')}</div><div style="font-size:19px;font-weight:700;margin-top:3px">${Math.round(f.idleS/60)} ${T('dk','min')}</div></div></div></div>`;
+ let b=top(T('Bugün','Today'),'06:00 – '+nowT())+hero(T('Vardiya özeti','Shift summary'),`${f.alarms} ${T('alarm','alarms')} · ${nf(f.hours)} ${T('sa toplam','h total')}`,inner);
+ b+=card(`<div style="padding:16px 18px 6px"><div style="font-size:17px;font-weight:700">${T('Kayıp dağılımı','Loss breakdown')} · ${Math.round(tot/60)} ${T('dk','min')}</div>${ks.map(k=>`<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>${frName(k)}</span><span style="font-weight:700">${Math.round(lm[k]/60)} ${T('dk','min')}</span></div><div style="height:8px;border-radius:4px;background:#ececf0;margin-top:5px"><div style="width:${lm[k]/mx*100}%;height:100%;border-radius:4px;background:${k==='fan'||k==='estop'?RED:k==='cool'?COOL:AMB}"></div></div></div>`).join('')}<button data-go="f_olaylar" style="display:flex;width:100%;justify-content:space-between;align-items:center;margin-top:12px;border-top:1px solid #f0f0f2;font-size:16px;font-weight:700;min-height:52px"><span>${T('Olay günlüğü ve duruşlar','Event log and stops')}</span><span style="color:${SUB}">›</span></button></div>`);
+ return b+foot();
+}
+function folaylar(){
+ const f=S.f,c={g:GRN,a:AMB,b:BLU,r:RED};
+ const stops=(f.open?[{t:f.open.t,dur:fOpenSec(),key:f.open.key===null?null:f.open.key,live:1}]:[]).concat(f.stops);
+ return back('f_bugun')+hdr(T('Olay günlüğü','Event log'),T('Bugün · FSC0123','Today · FSC0123'))+card(`<div style="padding:4px 18px">${f.events.slice(0,12).map((e,i)=>`<div style="display:flex;gap:12px;padding:12px 0;${i?'border-top:1px solid #f0f0f2':''}"><span style="width:10px;height:10px;border-radius:50%;background:${c[e[3]]};margin-top:5px;flex:none"></span><div style="flex:1"><div style="font-size:15px;font-weight:600">${e[1][S.lang==='en'?1:0]}</div>${e[2]?`<div style="font-size:12px;color:${SUB};margin-top:2px">${Array.isArray(e[2])?e[2][S.lang==='en'?1:0]:e[2]}</div>`:''}</div><span style="font-size:12px;color:${SUB}">${e[0]}</span></div>`).join('')}</div>`)
+ +`<div style="padding:16px 20px 0;font-size:12px;font-weight:700;color:${SUB};letter-spacing:.05em">${T('DURUŞ KAYITLARI','STOP RECORDS')}</div>`+stops.slice(0,6).map(x=>`<div style="margin:8px 16px 0;background:#fff;border-radius:20px;padding:14px 18px;display:flex;justify-content:space-between"><div><div style="font-size:12px;color:${SUB}">${x.t}${x.live?' · '+T('devam ediyor','ongoing'):''}</div><div style="font-size:16px;font-weight:600;margin-top:2px">${x.key===null?T('Neden bekleniyor','Reason pending'):frName(x.key)}${x.text?' · '+x.text:''}</div></div><div style="font-weight:700">${dur(x.dur)}</div></div>`).join('');
+}
+function fsistem(){
+ const f=S.f,bad=S.disc;
+ const nd=(i,t,s,c='#e8f7ed',fg=GRNT)=>`<div style="flex:1;text-align:center"><div style="width:42px;height:42px;border-radius:50%;background:${c};color:${fg};margin:0 auto;display:flex;align-items:center;justify-content:center">${I(i,20)}</div><div style="font-size:13px;font-weight:700;margin-top:6px">${t}</div><div style="font-size:12px;color:${bad&&t==='PLC'?REDT:SUB}">${s}</div></div>`;
+ const inner=`<div style="padding:18px 20px 20px"><div style="display:flex;align-items:center;gap:10px"><span style="width:12px;height:12px;border-radius:50%;background:${bad?RED:GRN};display:inline-block"></span><span style="font-size:22px;font-weight:700;letter-spacing:-.02em">${bad?T('PLC bağlantısı kesildi','PLC connection lost'):T('Her şey yolunda','All good')}</span></div><div style="display:flex;align-items:flex-start;margin-top:18px">${bad?nd('cpu','PLC',T('yanıt yok','no response'),'#ffe5e3',REDT)+`<div style="width:34px;border-top:2px dashed ${RED};margin-top:21px"></div>`:nd('cpu','PLC','S7-1500')}${nd('cpu','Mini PC',T('açık','on'))}${nd('wifi',T('Telefon','Phone'),'Wi-Fi')}</div></div>`;
+ let b=top(T('Sistem','System'),bad?T('veri eski','stale'):T('veri 1 sn önce','data 1 s ago'))+hero(T('Mini PC ve PLC durumu','Mini PC and PLC status'),T('Yerel Wi-Fi','Local Wi-Fi'),inner,bad?'#7a1d17':INK);
+ const rows=[[T('Son veri','Last data'),bad?T('2 dk önce','2 min ago'):T('1 sn önce','1 s ago')],[T('Çalışma saati sayacı','Running-hour counter'),nf(f.hours)+' '+T('sa','h')],[T('Bugünkü alarm','Alarms today'),String(f.alarms)],[T('Bekleyen veri','Pending data'),String(S.pending||0)],[T('Girilen veriler','Entered data'),(S.srv==null?'—':S.srv)+' '+T('kayıt · Supabase','records · Supabase')],[T('Panel ağı','Panel network'),T('İzole · yalnızca okuma','Isolated · read-only'),GRNT]];
+ b+=card(`<div style="padding:2px 18px">${rows.map((r,i)=>row(r[0],r[1],r[2]||INK,i===0)).join('')}<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid #f0f0f2;font-size:14px"><span style="color:${SUB}">${T('Dil','Language')}</span><span style="display:flex;gap:6px"><button data-lang="tr" style="padding:10px 14px;border-radius:999px;font-weight:700;background:${S.lang==='tr'?INK:'#e8e8ed'};color:${S.lang==='tr'?'#fff':INK}">Türkçe</button><button data-lang="en" style="padding:10px 14px;border-radius:999px;font-weight:700;background:${S.lang==='en'?INK:'#e8e8ed'};color:${S.lang==='en'?'#fff':INK}">English</button></span></div></div>`);
+ b+=`<div style="display:grid;grid-template-columns:1.1fr 1fr;gap:12px;margin:12px 16px 0"><div class="ph2" style="background-image:url(img/srf-panel.webp)"><span>${T('Kontrol paneli','Control panel')}<br><b>S7-1500 · G120</b></span></div><div class="ph2 pl" style="background-image:url(img/srf-plate.webp)"><span>${T('Makine kimliği','Machine ID')}<br><b>FSC0123</b></span></div></div>`;
+ b+=`<div style="margin:12px 16px 0;display:flex;flex-direction:column;gap:10px">${btn(T('Bakım takibi','Maintenance'),'go:f_bakim',false,'width:100%')}${btn(T('Demo senaryosu','Demo scenario'),'sheet',true,'width:100%')}</div>`;
+ return b;
+}
+function fbakim(){
+ const f=S.f,h=f.hours;
+ const T1=[['d1',T('Bant yüzeyi ve ağız temizliği','Belt and opening cleaning'),T('Günlük','Daily')],['d2',T('Soğutma hava ızgarası kontrolü','Cooling air-inlet screen check'),T('Haftalık','Weekly')],['w1',T('Sirkülasyon kayışları görsel kontrol','Circulation V-belt visual check'),T('Haftalık','Weekly')],['lube',T('Bant zinciri yağlama (20 g gres)','Belt chain greasing (20 g)'),'500 '+T('sa','h')]];
+ const up=[[T('Bant zinciri yağlama','Belt chain greasing'),500,T('Operatör','Operator')],[T('V-kayış ve bant gerginliği','V-belt and belt tension'),500,T('Bakım','Maintenance')],[T('Fan ve mil yatakları','Fan and shaft bearings'),2500,T('Bakım','Maintenance')],[T('Termokupl ve termostat doğrulama','Thermocouple and thermostat check'),4000,T('Elektrik','Electrical')],[T('PLC / HMI yedeği, UPS testi','PLC / HMI backup, UPS test'),6000,T('Otomasyon','Automation')]];
+ let b=back('f_sistem')+hdr(T('Bakım takibi','Maintenance'),nf(h)+' '+T('çalışma saati','running hours'));
+ b+=`<div class="imc" style="margin-top:12px"><img src="img/srf-lube.webp" alt=""><div><div style="font-size:15px;font-weight:700">${T('Yağlama noktaları 9 – 12','Lubrication points 9 – 12')}</div><div style="font-size:12px;color:${SUB};margin-top:2px">${T('Her görevde ilgili nokta bu şemada gösterilir.','The related point is shown on this drawing for each task.')}</div></div></div>`;
+ b+=card(`<div style="padding:8px 18px 4px"><div style="font-size:12px;font-weight:700;color:${SUB};letter-spacing:.05em;padding:8px 0">${T('OPERATÖR GÖREVLERİ','OPERATOR TASKS')}</div>${T1.map((x,i)=>`<button data-act="f_task:${x[0]}" style="display:flex;width:100%;align-items:center;gap:12px;min-height:56px;${i?'border-top:1px solid #f0f0f2':''}"><span style="width:26px;height:26px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;background:${f.tasks[x[0]]?GRN:'#fff'};border:2px solid ${f.tasks[x[0]]?GRN:'#c7c7cc'};color:#fff;font-weight:800">${f.tasks[x[0]]?'✓':''}</span><span style="flex:1;text-align:left"><span style="font-size:15px;font-weight:600;display:block">${x[1]}</span><span style="font-size:12px;color:${SUB}">${x[2]}${f.tasks[x[0]]?' · '+T('yapıldı','done')+' '+f.tasks[x[0]]:''}</span></span></button>`).join('')}</div>`);
+ b+=card(`<div style="padding:14px 18px 8px"><div style="font-size:12px;font-weight:700;color:${SUB};letter-spacing:.05em">${T('SAATE BAĞLI GÖREVLER','HOUR-BASED TASKS')}</div>${up.map(x=>{const used=h%x[1],pc=used/x[1]*100,left=x[1]-used;return `<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>${x[0]}</span><span style="font-weight:700;color:${pc>90?REDT:INK}">${nf(left)} ${T('sa kaldı','h left')}</span></div><div style="margin-top:5px">${bar(pc,pc>90?RED:pc>75?AMB:GRN)}</div><div style="font-size:11px;color:${SUB};margin-top:3px">${x[2]} · ${T('her','every')} ${nf(x[1])} ${T('sa','h')}</div></div>`}).join('')}</div>`);
+ b+=card(`<div style="padding:14px 18px 10px"><div style="font-size:12px;font-weight:700;color:${SUB};letter-spacing:.05em">${T('PARÇA ÖMRÜ (TAHMİNİ)','PART LIFE (ESTIMATED)')}</div>${[[T('Rezistans','Heating element'),10000],[T('Bant','Belt'),12000],[T('Termokupl','Thermocouple'),15000]].map(x=>`<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>${x[0]}</span><span style="font-weight:700">%${Math.round(h/x[1]*100)}</span></div><div style="margin-top:5px">${bar(h/x[1]*100,OR)}</div></div>`).join('')}</div>`);
+ return b;
+}
+function fdurus(other){
+ const f=S.f,sel=S.fsel||'up',o=f.open;
+ let b=back('f_main')+`<div style="padding:60px 20px 0"><div style="font-size:28px;font-weight:700;letter-spacing:-.02em">${T('Bant neden durdu?','Why did the belt stop?')}</div><div style="font-size:14px;color:${SUB};margin-top:4px">${o?o.t:'09:21'} · ${dur(o?fOpenSec():300)} · FSC0123</div></div>`;
+ b+=card(`<div style="padding:14px 18px 6px"><div style="font-size:12px;font-weight:700;color:${SUB};letter-spacing:.05em">${T('MAKİNENİN BİLDİKLERİ','WHAT THE MACHINE KNOWS')}</div>${[[T('Mod','Mode'),'AUTO'],[T('Alarm','Alarm'),T('Yok','None'),GRNT],[T('Isıtıcılar','Heaters'),T('Açık, band içinde','On, in band')],[T('Bant','Belt'),T('Durdu','Stopped'),AMBT]].map((x,i)=>`<div style="display:flex;justify-content:space-between;padding:10px 0;${i?'border-top:1px solid #f0f0f2;':'margin-top:4px;'}font-size:14px"><span style="color:${SUB}">${x[0]}</span><span style="font-weight:700;color:${x[2]||INK}">${x[1]}</span></div>`).join('')}</div>`);
+ b+=`<div style="margin:12px 16px 0;display:flex;flex-direction:column;gap:8px">`;
+ FR.forEach(r=>{const on=sel===r[0];b+=`<button data-freason="${r[0]}" style="display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:0 18px;border-radius:16px;background:${on?'#fff1e3':'#fff'};border:${on?'2px solid '+OR:'1px solid #e5e5ea'};font-size:16px;font-weight:${on?700:500}"><span>${r[1][S.lang==='en'?1:0]}</span>${on?`<span style="color:${OR};font-weight:800">✓</span>`:''}</button>`});
+ if(sel==='other')b+=`<div style="border-radius:16px;background:#fff1e3;border:2px solid ${OR};padding:14px 18px"><div style="font-size:16px;font-weight:700">${T('Diğer','Other')}</div><textarea id="otherTxt" maxlength="120" rows="2" style="width:100%;margin-top:8px;border:1px solid #e5e5ea;border-radius:12px;padding:10px;font:inherit;font-size:15px;background:#fff">${S.otherText||''}</textarea><div id="cnt" style="font-size:12px;color:${SUB};text-align:right;margin-top:4px">${(S.otherText||'').length} / 120</div></div>`;
+ else b+=`<button data-freason="other" style="display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:0 18px;border-radius:16px;background:#fff;border:1px solid #e5e5ea;font-size:16px;font-weight:500"><span>${T('Diğer','Other')}</span><span style="color:${SUB};font-size:20px">›</span></button>`;
+ b+=`</div><div style="display:flex;gap:10px;margin:14px 16px 0">${btn(T('Kaydet','Save'),'f_save',true,'flex:2')}${btn(T('Sonra','Later'),'go:f_main',false,'flex:1')}</div>`;
+ return b;
+}
+function fkayit(){
+ const r=S.f.lastSaved||{t:'09:21',dur:300,key:'up'};
+ const rows=[[T('Duruş','Stop'),r.t+' · '+dur(r.dur)],[T('Neden','Reason'),r.key==='other'?(r.text||T('Diğer','Other')):frName(r.key)],[T('Parti','Batch'),S.f.batch||'—'],[T('Kayıt saati','Saved at'),nowTS()]];
+ return `<div style="padding:70px 20px 0;text-align:center"><div style="width:72px;height:72px;border-radius:50%;background:#e8f7ed;color:${GRNT};margin:0 auto;display:flex;align-items:center;justify-content:center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><div style="font-size:26px;font-weight:700;margin-top:14px">${T('Kaydedildi','Saved')}</div><div style="font-size:14px;color:${SUB};margin-top:4px">${T('Sunucuya da gönderilir; internet yoksa sonra gönderilir.','Also sent to the server; if offline it is sent later.')}</div></div>`+card(`<div style="padding:4px 18px">${rows.map((r,i)=>row(r[0],r[1],INK,i===0)).join('')}</div>`)+`<div style="margin:14px 16px 0">${btn(T('Tamam','Done'),'go:f_main',true,'width:100%')}</div>`;
+}
+function falarm(){
+ const m=S.f.mode,fan=m==='fan';
+ const A=fan?{code:'ALARM 14',msg:'Zone2 Circulation Motor Rotation.',cause:T('Bölge 2 sirkülasyon fan motoru dönmüyor ya da ters dönüyor.','The Zone 2 circulation fan motor does not rotate or rotates in the wrong direction.'),steps:[T('Beslemeyi durdurun, üretimi hemen kesin.','Stop feeding and stop production immediately.'),T('Bölge fanı dönmeden bölge çalıştırılmaz; ısıtıcı kilitlendi.','The zone must not run without its fan; the heater is inhibited.'),T('Bakım personelini çağırın (kayış, termik, faz sırası).','Call maintenance (belt, thermal, phase sequence).'),T('Panelin içine müdahale etmeyin.','Do not intervene inside the panel.')]}:{code:'ALARM 0',msg:'Safety Relay is Not Active.',cause:T('Güvenlik rölesi düştü: acil stop basılı ya da bölge limit termostatı (aşırı sıcaklık) açtı.','The safety relay has tripped: an emergency stop is pressed or a zone limit thermostat has tripped.'),steps:[T('Acil stop düğmelerini ve kapı anahtarlarını kontrol edin.','Check the emergency stop devices and door switches.'),T('Aşırı ısınan bölgeyi soğumaya bırakın, nedeni giderin.','Let an over-heated zone cool down and remove the cause.'),T('Düğmeleri serbest bırakıp makinedeki ALARM RESET’e basın.','Release the buttons and press ALARM RESET on the machine.'),T('Fırının içinde kalan kovanları çıkarın; şartname dışıdır.','Remove cases left inside the furnace; they are out of spec.')]};
+ return back('f_main')+hdr(A.code,T('Kritik alarm · ','Critical alarm · ')+dur(fOpenSec()))+card(`<div style="padding:16px 18px"><div style="font-size:12px;font-weight:700;color:${SUB};letter-spacing:.05em">${T('PLC MESAJI','PLC MESSAGE')}</div><div style="font-size:18px;font-weight:700;margin-top:4px">${A.msg}</div><div style="font-size:14px;color:${SUB};margin-top:8px;line-height:1.45">${A.cause}</div></div>`,'border:2px solid '+RED)+card(`<div style="padding:14px 18px"><div style="font-size:12px;font-weight:700;color:${SUB};letter-spacing:.05em">${T('OPERATÖR NE YAPAR','WHAT THE OPERATOR DOES')}</div>${A.steps.map((s,i)=>`<div style="display:flex;gap:12px;margin-top:12px;font-size:15px;line-height:1.4"><span style="width:24px;height:24px;border-radius:50%;background:${INK};color:#fff;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">${i+1}</span><span>${s}</span></div>`).join('')}</div>`)+`<div style="margin:12px 16px 0">${btn(T('Gördüm','Seen'),'f_ack',false,'width:100%')}</div><div style="font-size:12px;color:${SUB};text-align:center;margin:10px 24px 0;line-height:1.45">${T('Alarmı yalnızca makinedeki ALARM RESET düğmesi sıfırlar; Pulse komut göndermez.','Only the ALARM RESET button on the machine resets the alarm; Pulse sends no commands.')}</div>`;
+}
+function fsheet(){
+ const o=[['prod',T('Üretimde','In production'),T('İki bölge band içinde','Both zones in band')],['heat',T('Isınıyor','Warming up'),T('Hazır olunca bildirim','Notifies when ready')],['dev',T('Sıcaklık sapması','Temperature deviation'),T('Bölge 2 −17 °C','Zone 2 −17 °C')],['fan',T('Fan arızası','Fan fault'),T('ALARM 14, ısıtıcı kilit','ALARM 14, heater inhibited')],['estop',T('Acil stop','Emergency stop'),T('ALARM 0, fırın sıcak','ALARM 0, furnace hot')],['cool',T('Soğuyor','Cooling down'),T('3 600 sn geri sayım','3,600 s countdown')],['idle',T('Boş ısınıyor','Heating empty'),T('Enerji uyarısı','Energy alert')],['wait',T('Bant bekliyor','Belt waiting'),T('Neden sorulur','Asks for the reason')],['disc',T('PLC bağlantısı koptu','PLC link lost'),T('Veri eski uyarısı','Stale-data warning')]];
+ return `<div class="sheet"><div style="max-height:86%;overflow:auto"><div style="font-size:20px;font-weight:700;margin-bottom:4px">${T('Demo senaryosu','Demo scenario')}</div><div style="font-size:13px;color:${SUB};margin-bottom:6px">${T('Fırının durumlarını canlı göstermek için.','To show the furnace states live.')}</div>${o.map(x=>`<button data-mode="f:${x[0]}" style="display:flex;width:100%;justify-content:space-between;align-items:center;min-height:54px;padding:0 14px;border-radius:16px;margin-top:8px;background:${(S.f.mode===x[0]&&!S.disc)||(x[0]==='disc'&&S.disc)?'#fff1e3':'#f5f5f7'}"><span style="font-weight:700;font-size:16px">${x[1]}</span><span style="font-size:12px;color:${SUB}">${x[2]}</span></button>`).join('')}<div style="margin-top:12px">${btn(T('Kapat','Close'),'closesheet',false,'width:100%')}</div></div></div>`;
+}
+
 boot();
 })();
 
 (function(){try{
  const app=document.getElementById('app');if(!app||window.__sp)return;window.__sp=1;
  const s=document.createElement('div');s.id='splash';
- let lg='tr';try{lg=(JSON.parse(localStorage.getItem(KEY)||'{}').lang)||'tr'}catch(e){}const tr=lg!=='en';
- s.innerHTML=`<div class="ph"></div><div class="gl"></div><div class="sh"></div><div class="top"><span>HİDROTİM DEFENCE</span><span>CE</span></div><div class="tx"><div class="br">PULSE</div><h1>HD3040<br>${tr?'canlı izleme':'live monitoring'}</h1><p>${tr?'Makinenizin üretimi, gücü ve duruşları cebinizde.':'Your machine’s output, power and stops in your pocket.'}</p><div class="go">${tr?'Başla':'Start'} ›</div></div>`;
+ let lg='tr';try{lg=(JSON.parse(localStorage.getItem('hidrotim-pulse-v1')||'{}').lang)||'tr'}catch(e){}const tr=lg!=='en';
+ s.innerHTML=`<div class="ph"></div><div class="gl"></div><div class="sh"></div><div class="top"><span>HİDROTİM DEFENCE</span><span>CE</span></div><div class="tx"><div class="br">PULSE</div><h1>${tr?'Makineleriniz<br>cebinizde':'Your machines<br>in your pocket'}</h1><p>${tr?'Makinenizin üretimi, gücü ve duruşları cebinizde.':'Your machine’s output, power and stops in your pocket.'}</p><div class="go">${tr?'Başla':'Start'} ›</div></div>`;
  document.body.appendChild(s);
  const close=()=>{s.classList.add('out');setTimeout(()=>s.remove(),800)};
  s.onclick=close;setTimeout(close,6000);
