@@ -32,7 +32,7 @@ var D={
  w_bm:['Çekirdek kütlesi şartnameden sapıyor','Bullet mass deviates from spec']
 };
 var S={lang:'tr',tab:'cost',sub:'price',osub:'rep',cal:'9x19',code:null,mat:{},ov:{},cur:'USD',unit:1,scn:[],cmp:[],po:{}};var PV=null;
-function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)for(var k in j)S[k]=j[k]}catch(e){} S.po=Object.assign({per:'month',pcs:0,safe:5,by:'',stock:{}},S.po||{});if(!S.po.by){var dd=new Date();dd.setDate(dd.getDate()+60);S.po.by=dd.toISOString().slice(0,10)} if(!HT.CAL[S.cal])S.cal='9x19'; if(!S.code||!HT.CAL[S.cal].variants.some(function(v){return v.code===S.code}))S.code=HT.CAL[S.cal].defaultVariant}
+function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)for(var k in j)S[k]=j[k]}catch(e){} S.po=Object.assign({per:'month',pcs:0,safe:5,by:'',stock:{}},S.po||{});if(!S.po.by){var dd=new Date();dd.setDate(dd.getDate()+60);S.po.by=dd.toISOString().slice(0,10)} if(['cost','items','inputs','output','cmp'].indexOf(S.tab)<0){S.sub=S.tab==='prod'?'prod':'price';S.tab=S.tab==='prod'||S.tab==='market'?'inputs':'cost'} if(['price','part','prod'].indexOf(S.sub)<0)S.sub='price';if(['rep','po'].indexOf(S.osub)<0)S.osub='rep';if(!HT.CAL[S.cal])S.cal='9x19'; if(!S.code||!HT.CAL[S.cal].variants.some(function(v){return v.code===S.code}))S.code=HT.CAL[S.cal].defaultVariant}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function t(k){var d=D[k];return d?d[S.lang==='en'?1:0]:k}
 function TT(k,v){var m=HT.I18N[S.lang]||HT.I18N.tr,s=m[k]||k;if(v)for(var x in v)s=s.replace('{'+x+'}',v[x]);return s}
