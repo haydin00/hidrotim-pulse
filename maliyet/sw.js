@@ -1,4 +1,4 @@
-var C='hidrotim-maliyet-m1';
+var C='hidrotim-maliyet-m2';
 var F=['./','index.html','style.css','app.js','manifest.json','icons/icon-192.png','icons/icon-512.png','js/data.js','js/calc.js','js/i18n.js','js/i18n2.js','js/i18n3.js','js/i18n4.js','js/art.js'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(F)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C&&x.indexOf('hidrotim-maliyet-m')===0}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
